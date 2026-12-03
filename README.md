@@ -1,4 +1,6 @@
-[![Built for make.fun](https://make.fun/badge.svg)](https://make.fun/c/news-image-20261203)
+[![make.fun · news-image-20261203](https://make.fun/badge/news-image-20261203.svg)](https://make.fun/bounty/news-image-20261203?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
+[![rank](https://make.fun/badge/news-image-20261203/Tienne0809/news-image-20261203-entry/rank.svg)](https://make.fun/bounty/news-image-20261203/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
+[![reward](https://make.fun/badge/news-image-20261203/Tienne0809/news-image-20261203-entry/reward.svg)](https://make.fun/bounty/news-image-20261203?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
 
 # The World in One Day — Thursday 3 December 2026
 
@@ -17,6 +19,12 @@ plus 28 more stories from every region and field, all from 3 December 2026.
   only, no network, deterministic: both runs write identical bytes.
 - `draw.py` — the program that drew the front page: masthead, date banner,
   hero panel, 12 story panels, and an ALSO ON list of 16 more stories.
+
+## Run
+
+```sh
+python3 main.py
+```
 
 ## Bounty
 
