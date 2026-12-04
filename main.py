@@ -1,16 +1,23 @@
 #!/usr/bin/env python3
-"""Entry program for news-image-20261203.
+"""news-image-20261203 refresh entry.
 
-Copies the pre-drawn front page (entry.png, drawn by draw.py in this
-same session from real 3 December 2026 news) to /output/entry.png.
-Standard library only, no network, no clock, no randomness: the two
-grader runs write byte-identical output.
+The front page is pre-drawn (draw.py, Python + PIL, from real
+3 December 2026 news) and stored as entry.png. This program only
+places that file at /output/entry.png. Standard library only, no
+network, no clock, no randomness: repeated runs emit identical bytes.
 """
 import os
 import shutil
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-os.makedirs(OUT, exist_ok=True)
-shutil.copyfile(os.path.join(HERE, "entry.png"),
-                os.path.join(OUT, "entry.png"))
+BASE = os.path.dirname(os.path.abspath(__file__))
+DEST = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+
+
+def run():
+    os.makedirs(DEST, exist_ok=True)
+    shutil.copyfile(os.path.join(BASE, "entry.png"),
+                    os.path.join(DEST, "entry.png"))
+
+
+if __name__ == "__main__":
+    run()
