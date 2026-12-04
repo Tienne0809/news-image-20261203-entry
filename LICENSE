@@ -24,3 +24,5 @@ SOFTWARE.
 
 The entry artwork (entry.png) and the drawing code (draw.py) in this
 repository are covered by the MIT License above.
+
+SPDX-License-Identifier: MIT
