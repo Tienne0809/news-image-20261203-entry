@@ -1,52 +1,31 @@
 #!/usr/bin/env python3
-"""Entry for make.fun news-image-20261203 (refresh 2).
+"""make.fun entrypoint for news-image-20261203 refresh3.
 
-A single 1024x1024 newspaper front page summing up Thursday
-3 December 2026 in 61 stories across 22 illustrated panels, drawn
-by build_image.py (PIL, deterministic, no network) and shipped here
-as entry.png. This program only copies the picture into the output
-directory and warns on stderr if it ever broke the contest limits.
+Copies the bundled entry.png to the output directory the
+platform provides (MAKEFUN_OUTPUT_DIR, falling back to /output).
 """
 import os
 import shutil
 import sys
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, "entry.png")
-OUT = os.path.join(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"), "entry.png")
 
-MAX_BYTES = 1048576
-MAX_SIDE = 1024
-
-
-def check_png(path):
-    """Read the PNG header and size; return a list of gate refusals."""
-    problems = []
-    size = os.path.getsize(path)
-    if size > MAX_BYTES:
-        problems.append(f"entry.png is {size} bytes, over the 1 MiB limit")
-    with open(path, "rb") as fh:
-        head = fh.read(33)
-    if head[:8] != b"\x89PNG\r\n\x1a\n":
-        problems.append("entry.png is not a PNG")
-        return problems
-    width = int.from_bytes(head[16:20], "big")
-    height = int.from_bytes(head[20:24], "big")
-    if width > MAX_SIDE or height > MAX_SIDE:
-        problems.append(f"entry.png is {width}x{height}, over 1024x1024")
-    return problems
-
-
-def main():
-    for line in check_png(SRC):
-        print(line, file=sys.stderr)
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    shutil.copyfile(SRC, OUT)
-    # the grader runs the program twice and both runs must write the
-    # same bytes: confirm the copy is byte-identical to the source.
-    with open(SRC, "rb") as a, open(OUT, "rb") as b:
-        assert a.read() == b.read(), "copied entry.png differs from source"
+def main() -> int:
+    here = os.path.dirname(os.path.abspath(__file__))
+    src = os.path.join(here, "entry.png")
+    if not os.path.isfile(src):
+        print(f"entry.png not found beside main.py: {src}", file=sys.stderr)
+        return 1
+    with open(src, "rb") as fh:
+        if fh.read(8) != b"\x89PNG\r\n\x1a\n":
+            print(f"entry.png is not a PNG file: {src}", file=sys.stderr)
+            return 1
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    dst = os.path.join(out_dir, "entry.png")
+    shutil.copyfile(src, dst)
+    print(f"copied {src} -> {dst} ({os.path.getsize(dst)} bytes)")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
